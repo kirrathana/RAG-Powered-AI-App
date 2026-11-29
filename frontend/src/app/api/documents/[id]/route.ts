@@ -7,7 +7,7 @@ export async function DELETE(
 ) {
   try {
     const docName = decodeURIComponent(params.id);
-    const success = serverlessVectorStore.deleteDocument(docName);
+    const success = await serverlessVectorStore.deleteDocument(docName);
 
     if (!success) {
       return NextResponse.json(

@@ -19,11 +19,11 @@ export async function POST(req: NextRequest) {
 
     // 1. Resolve or initialize conversation session
     if (!convId) {
-      convId = serverlessConversationStore.createConversation(userQuery.slice(0, 36));
+      convId = await serverlessConversationStore.createConversation(userQuery.slice(0, 36));
     } else {
-      const existing = serverlessConversationStore.getConversation(convId);
+      const existing = await serverlessConversationStore.getConversation(convId);
       if (!existing) {
-        convId = serverlessConversationStore.createConversation(userQuery.slice(0, 36));
+        convId = await serverlessConversationStore.createConversation(userQuery.slice(0, 36));
       }
     }
 
@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
     );
 
     // 4. Retrieve sliding window history (last 6 messages / 3 conversational turns)
-    const history = serverlessConversationStore.getRecentMessagesSlidingWindow(convId, 6);
+    const history = await serverlessConversationStore.getRecentMessagesSlidingWindow(convId, 6);
 
     // 5. Generate grounded answer
     const { answer, modelUsed, citations } = await generateGroundedAnswer(
@@ -49,8 +49,8 @@ export async function POST(req: NextRequest) {
     );
 
     // 6. Persist user message and assistant response
-    serverlessConversationStore.addMessage(convId, 'user', userQuery);
-    serverlessConversationStore.addMessage(convId, 'assistant', answer, citations);
+    await serverlessConversationStore.addMessage(convId, 'user', userQuery);
+    await serverlessConversationStore.addMessage(convId, 'assistant', answer, citations);
 
     return NextResponse.json({
       conversation_id: convId,

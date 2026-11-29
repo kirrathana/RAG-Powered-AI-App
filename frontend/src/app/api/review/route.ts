@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import Groq from "groq-sdk";
 import { parseReviewMarkdown } from "@/lib/codelens/parser";
 
+export const dynamic = 'force-dynamic';
+
 const CODELENS_SYSTEM_PROMPT = `You are CodeLens AI, an elite Principal Software Engineer and Staff Security Architect performing an authoritative, thorough, and pragmatic code review.
 
 Your objective is to inspect the submitted source code with surgical precision:
