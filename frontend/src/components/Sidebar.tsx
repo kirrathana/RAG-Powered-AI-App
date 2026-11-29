@@ -1,0 +1,270 @@
+'use client';
+
+import React, { useState } from 'react';
+import {
+  Compass,
+  BookOpen,
+  Folder,
+  Sparkles,
+  Code2,
+  Settings,
+  Plus,
+  Search,
+  X,
+  MessageSquare,
+  Trash2,
+  MoreVertical,
+  ChevronRight,
+  Database,
+  User,
+  PanelLeftClose
+} from 'lucide-react';
+import { ConversationSummary } from '@/types';
+
+interface SidebarProps {
+  activeTab: 'chat' | 'knowledge' | 'prompts' | 'reviewer' | 'settings';
+  setActiveTab: (tab: 'chat' | 'knowledge' | 'prompts' | 'reviewer' | 'settings') => void;
+  conversations: ConversationSummary[];
+  currentConvId?: string;
+  onSelectConversation: (id: string) => void;
+  onNewChat: () => void;
+  onDeleteConversation: (id: string, e: React.MouseEvent) => void;
+  totalIndexedChunks: number;
+  mobileMenuOpen?: boolean;
+  setMobileMenuOpen?: (open: boolean) => void;
+}
+
+export default function Sidebar({
+  activeTab,
+  setActiveTab,
+  conversations,
+  currentConvId,
+  onSelectConversation,
+  onNewChat,
+  onDeleteConversation,
+  totalIndexedChunks,
+  mobileMenuOpen = false,
+  setMobileMenuOpen = () => {}
+}: SidebarProps) {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredConversations = conversations.filter(c => 
+    (c.title || 'Untitled Session').toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  return (
+    <>
+      {/* Mobile Backdrop Overlay */}
+      {mobileMenuOpen && (
+        <div 
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 lg:hidden transition-opacity"
+        />
+      )}
+
+      {/* Sidebar Panel */}
+      <aside 
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-72 flex-shrink-0 flex flex-col bg-white/95 lg:bg-white/80 backdrop-blur-xl border-r border-slate-200/80 transition-transform duration-300 ease-in-out ${
+          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        }`}
+      >
+        {/* macOS Window Dots & Brand Header */}
+        <div className="p-5 pb-3 border-b border-slate-100 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            {/* Logo Gradient Ribbon */}
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center shadow-md shadow-purple-500/20 text-white font-black text-lg">
+              <span>Z</span>
+            </div>
+            <div>
+              <div className="flex items-center gap-1.5">
+                <span className="font-extrabold text-base tracking-tight text-slate-900">
+                  Nexus AI
+                </span>
+              </div>
+              <p className="text-[10px] text-slate-400 font-medium">Build. Improve. Scale.</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1">
+            {/* Mobile Close Button */}
+            <button
+              onClick={() => setMobileMenuOpen(false)}
+              className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <button 
+              className="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+              title="Toggle Sidebar"
+            >
+              <Sparkles className="w-4 h-4 text-purple-500" />
+            </button>
+          </div>
+        </div>
+
+        {/* Primary Action: + New Chat Button (Deep vibrant purple like reference) */}
+        <div className="px-4 pt-4 pb-2">
+          <button
+            onClick={onNewChat}
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-[#5b4df6] hover:bg-[#4d3fe3] text-white font-semibold text-sm shadow-md shadow-indigo-500/25 transition-all transform active:scale-[0.98]"
+          >
+            <Plus className="w-4 h-4 stroke-[2.5]" />
+            <span>New chat</span>
+          </button>
+        </div>
+
+        {/* Search Input Bar */}
+        <div className="px-4 py-2">
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search conversations..."
+              className="w-full pl-8 pr-7 py-2 rounded-xl bg-slate-100/80 border border-slate-200/70 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:bg-white transition-all"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              >
+                <X className="w-3 h-3" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Navigation Section */}
+        <div className="px-3 py-2 space-y-0.5 border-b border-slate-100">
+          <button
+            onClick={() => setActiveTab('chat')}
+            className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+              activeTab === 'chat'
+                ? 'bg-purple-50 text-purple-700 font-bold'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+            }`}
+          >
+            <Compass className={`w-4 h-4 ${activeTab === 'chat' ? 'text-purple-600' : 'text-slate-400'}`} />
+            <span>Explore (AI Chat)</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('knowledge')}
+            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+              activeTab === 'knowledge'
+                ? 'bg-purple-50 text-purple-700 font-bold'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              <BookOpen className={`w-4 h-4 ${activeTab === 'knowledge' ? 'text-purple-600' : 'text-slate-400'}`} />
+              <span>Library (Knowledge)</span>
+            </div>
+            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-700 font-mono font-bold">
+              {totalIndexedChunks}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('prompts')}
+            className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+              activeTab === 'prompts'
+                ? 'bg-purple-50 text-purple-700 font-bold'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+            }`}
+          >
+            <Sparkles className={`w-4 h-4 ${activeTab === 'prompts' ? 'text-purple-600' : 'text-slate-400'}`} />
+            <span>Prompt Lab (AI-2)</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('reviewer')}
+            className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+              activeTab === 'reviewer'
+                ? 'bg-purple-50 text-purple-700 font-bold'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+            }`}
+          >
+            <Code2 className={`w-4 h-4 ${activeTab === 'reviewer' ? 'text-purple-600' : 'text-slate-400'}`} />
+            <span>Code Reviewer (AI-4)</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('settings')}
+            className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+              activeTab === 'settings'
+                ? 'bg-purple-50 text-purple-700 font-bold'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+            }`}
+          >
+            <Settings className={`w-4 h-4 ${activeTab === 'settings' ? 'text-purple-600' : 'text-slate-400'}`} />
+            <span>Settings & Diagnostics</span>
+          </button>
+        </div>
+
+        {/* Recent Chats Section */}
+        <div className="flex-1 overflow-y-auto px-3 py-3 space-y-1">
+          <div className="px-2 pb-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+            <span>Recent chats</span>
+            <span className="text-[10px] text-purple-600 font-medium cursor-pointer hover:underline">
+              {filteredConversations.length} total
+            </span>
+          </div>
+
+          {filteredConversations.length === 0 ? (
+            <div className="px-3 py-6 text-center text-xs text-slate-400">
+              No chats found. Click + New chat to start!
+            </div>
+          ) : (
+            filteredConversations.map((conv) => (
+              <div
+                key={conv.id}
+                onClick={() => onSelectConversation(conv.id)}
+                className={`group flex items-center justify-between px-3 py-2 rounded-xl text-xs cursor-pointer transition-all ${
+                  currentConvId === conv.id
+                    ? 'bg-purple-50 text-purple-900 font-semibold shadow-sm border border-purple-100'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
+                }`}
+              >
+                <div className="flex items-center gap-2.5 truncate mr-2">
+                  <div className="w-6 h-6 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center flex-shrink-0">
+                    <MessageSquare className="w-3.5 h-3.5" />
+                  </div>
+                  <div className="truncate">
+                    <p className="truncate font-medium">{conv.title || 'Untitled Chat'}</p>
+                    <p className="text-[10px] text-slate-400">{conv.message_count || 1} msgs</p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={(e) => onDeleteConversation(conv.id, e)}
+                  className="opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-red-500 transition-opacity"
+                  title="Delete Conversation"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* User Profile Footer Card */}
+        <div className="p-3 border-t border-slate-100">
+          <div className="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/60 flex items-center justify-between hover:bg-slate-100/80 transition-colors cursor-pointer">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-sm">
+                <span>AC</span>
+              </div>
+              <div>
+                <p className="text-xs font-bold text-slate-800 leading-tight">Alex Carter</p>
+                <p className="text-[10px] text-slate-400">alex@zynovate.com</p>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-slate-400" />
+          </div>
+        </div>
+      </aside>
+    </>
+  );
+}

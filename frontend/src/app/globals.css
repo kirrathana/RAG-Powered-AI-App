@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f1f4fd;
+  --foreground: #0f172a;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-attachment: fixed;
+}
+
+/* Luminous Dreamy Lavender & Periwinkle Aurora Mesh Gradient matching reference image */
+.zynovate-bg-mesh {
+  background-color: #f1f4fd;
+  background-image: 
+    radial-gradient(at 10% 10%, rgba(196, 181, 253, 0.45) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(186, 230, 253, 0.45) 0px, transparent 45%),
+    radial-gradient(at 50% 50%, rgba(221, 214, 254, 0.35) 0px, transparent 55%),
+    radial-gradient(at 90% 90%, rgba(233, 213, 255, 0.4) 0px, transparent 50%),
+    radial-gradient(at 10% 90%, rgba(199, 210, 254, 0.4) 0px, transparent 45%);
+}
+
+/* Frosted White Glass Window Container */
+.glass-window {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 25px 60px -15px rgba(99, 102, 241, 0.15), 0 0 0 1px rgba(226, 232, 240, 0.8);
+}
+
+/* Crisp Clean Glass Cards */
+.glass-card {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 4px 18px -2px rgba(99, 102, 241, 0.04), 0 1px 3px 0 rgba(0, 0, 0, 0.02);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(168, 85, 247, 0.35);
+  box-shadow: 0 12px 30px -4px rgba(99, 102, 241, 0.1);
+  transform: translateY(-1px);
+}
+
+.glass-card-glow {
+  background: #ffffff;
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  box-shadow: 0 10px 35px -5px rgba(147, 51, 234, 0.08), 0 0 20px -3px rgba(168, 85, 247, 0.15);
+}
+
+/* Soft Floating Action Pills */
+.glass-pill {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  transition: all 0.2s ease;
+}
+
+.glass-pill:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.glass-pill-active {
+  background: #f5f3ff;
+  border-color: #c4b5fd;
+  color: #6d28d9;
+}
+
+/* 3D Orb Glow Visual */
+.orb-glow {
+  box-shadow: 
+    0 0 50px 15px rgba(168, 85, 247, 0.35),
+    0 0 90px 30px rgba(99, 102, 241, 0.25),
+    inset 0 -10px 20px rgba(124, 58, 237, 0.4),
+    inset 0 10px 20px rgba(255, 255, 255, 0.8);
+}
+
+/* Clean Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
