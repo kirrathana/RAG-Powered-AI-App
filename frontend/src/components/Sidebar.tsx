@@ -17,6 +17,7 @@ import {
   ChevronRight,
   Database,
   User,
+  ShieldCheck,
   PanelLeftClose
 } from 'lucide-react';
 import { ConversationSummary } from '@/types';
@@ -71,9 +72,24 @@ export default function Sidebar({
         {/* macOS Window Dots & Brand Header */}
         <div className="p-5 pb-3 border-b border-slate-100 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            {/* Logo Gradient Ribbon */}
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center shadow-md shadow-purple-500/20 text-white font-black text-lg">
-              <span>K</span>
+            {/* Geometric K Logo Symbol */}
+            <div className="w-9 h-9 rounded-xl bg-[#0b0f19] border border-slate-800/80 flex items-center justify-center shadow-md shadow-indigo-500/10">
+              <svg className="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="sb-k-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#6366f1" />
+                    <stop offset="50%" stopColor="#8b5cf6" />
+                    <stop offset="100%" stopColor="#d946ef" />
+                  </linearGradient>
+                  <linearGradient id="sb-k-accent" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#4f46e5" />
+                    <stop offset="100%" stopColor="#06b6d4" />
+                  </linearGradient>
+                </defs>
+                <rect x="7" y="6.5" width="4" height="19" rx="1.5" fill="url(#sb-k-grad)" />
+                <path d="M11 16 L18.5 7.5 H24 L14.5 18 Z" fill="url(#sb-k-accent)" />
+                <path d="M12.5 14.5 L20.5 25.5 H25 L16 13 Z" fill="url(#sb-k-grad)" />
+              </svg>
             </div>
             <div>
               <div className="flex items-center gap-1.5">
@@ -81,7 +97,7 @@ export default function Sidebar({
                   Khlyro
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400 font-medium">Build. Improve. Scale.</p>
+              <p className="text-[10px] text-slate-400 font-medium tracking-tight">Intelligence, Connected.</p>
             </div>
           </div>
 
@@ -249,16 +265,19 @@ export default function Sidebar({
           )}
         </div>
 
-        {/* User Profile Footer Card */}
+        {/* Workspace Account Status Card */}
         <div className="p-3 border-t border-slate-100">
-          <div className="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/60 flex items-center justify-between hover:bg-slate-100/80 transition-colors cursor-pointer">
+          <div className="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/60 flex items-center justify-between hover:bg-slate-100/80 transition-colors">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-sm">
-                <span>AC</span>
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-sm">
+                <ShieldCheck className="w-4 h-4 text-emerald-300" />
               </div>
               <div>
-                <p className="text-xs font-bold text-slate-800 leading-tight">Alex Carter</p>
-                <p className="text-[10px] text-slate-400">alex@khlyro.com</p>
+                <p className="text-xs font-bold text-slate-800 leading-tight">Workspace Session</p>
+                <div className="flex items-center gap-1.5 mt-0.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <p className="text-[10px] text-slate-400 font-medium">Enterprise Tier &bull; Active</p>
+                </div>
               </div>
             </div>
             <ChevronRight className="w-4 h-4 text-slate-400" />

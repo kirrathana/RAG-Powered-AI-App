@@ -54,12 +54,22 @@ export default function TopBar({
           <div className="w-3 h-3 rounded-full bg-[#27c93f] border border-[#1aab29]" />
         </div>
 
-        {/* Model Selector Pill (Matching Nova AI GPT-4o pill from image) */}
+        {/* Model Selector Pill */}
         <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/90 border border-slate-200/80 text-xs font-semibold text-slate-700 shadow-sm">
-          <div className="w-5 h-5 rounded-full bg-[#5b4df6] text-white flex items-center justify-center text-[10px]">
-            <Sparkles className="w-3 h-3" />
+          <div className="w-5 h-5 rounded-md bg-[#0b0f19] border border-slate-700/60 flex items-center justify-center p-0.5 shadow-sm">
+            <svg className="w-3.5 h-3.5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="top-k-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#6366f1" />
+                  <stop offset="100%" stopColor="#d946ef" />
+                </linearGradient>
+              </defs>
+              <rect x="7" y="6.5" width="4" height="19" rx="1.5" fill="url(#top-k-grad)" />
+              <path d="M11 16 L18.5 7.5 H24 L14.5 18 Z" fill="#06b6d4" />
+              <path d="M12.5 14.5 L20.5 25.5 H25 L16 13 Z" fill="url(#top-k-grad)" />
+            </svg>
           </div>
-          <span className="font-bold text-slate-900">Khlyro</span>
+          <span className="font-bold text-slate-900 tracking-tight">Khlyro</span>
           <span className="text-slate-400">|</span>
           <span className="text-slate-600 font-mono text-[11px] truncate max-w-[120px] md:max-w-[160px]">
             {health?.model_name || 'openai/gpt-oss-20b'}

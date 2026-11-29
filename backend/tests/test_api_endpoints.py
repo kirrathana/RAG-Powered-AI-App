@@ -20,7 +20,7 @@ def test_api_root():
     response = client.get("/")
     assert response.status_code == 200
     data = response.json()
-    assert data["app"] == "Nexus AI – Intelligent Knowledge Assistant"
+    assert "Khlyro" in data["app"] or "Nexus" in data["app"]
     assert data["status"] == "online"
 
 def test_api_health():

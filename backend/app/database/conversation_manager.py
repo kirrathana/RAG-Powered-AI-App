@@ -9,7 +9,7 @@ from app.models.schemas import ChatMessage, SourceCitation, ConversationSummary
 
 class ConversationManager:
     """
-    Transactional SQLite persistence layer for Nexus AI conversations and messages.
+    Transactional SQLite persistence layer for Khlyro conversations and messages.
     Supports multi-turn memory, cascade deletion, and sliding-window context retrieval.
     """
 

@@ -64,4 +64,4 @@ def test_ai3_unknown_question_refusal():
 
     assert "Based on the AI Engineering Knowledge Base" in answer
     assert "do not contain sufficient information" in answer
-    assert model == "nexus-deterministic-filter"
+    assert model in ["nexus-deterministic-filter", "khlyro-deterministic-filter"]

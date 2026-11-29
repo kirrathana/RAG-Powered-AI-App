@@ -1,5 +1,5 @@
 """
-Prompt Engineering Lab for Nexus AI (AI-2 Internship Milestone).
+Prompt Engineering Lab for Khlyro (AI-2 Internship Milestone).
 Implements the 3 required core prompt engineering exercises:
 1. Zero-Shot vs Few-Shot Sentiment Classification
 2. Chain-of-Thought (CoT) Prompting for Multi-Step Problems
@@ -323,7 +323,7 @@ def _fallback_extraction(text: str) -> Dict[str, Any]:
         metrics["tokens"] = int(tokens[0])
 
     return {
-        "person_or_organization": "Nexus AI Core Systems" if "nexus" in text.lower() else None,
+        "person_or_organization": "Khlyro Core Systems" if ("khlyro" in text.lower() or "nexus" in text.lower()) else None,
         "role_or_title": "Enterprise Knowledge Assistant",
         "technologies_mentioned": found_tech if found_tech else ["ChromaDB", "FastAPI", "Groq"],
         "metrics_or_numbers": metrics if metrics else {"chunk_overlap": 100, "similarity_threshold": 0.35},

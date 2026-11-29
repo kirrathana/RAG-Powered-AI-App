@@ -2,8 +2,18 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Khlyro – Intelligent Knowledge Assistant",
-  description: "Enterprise document-grounded RAG knowledge assistant powered by Groq, Sentence Transformers, and Vector Search.",
+  title: "Khlyro – Intelligence, Connected.",
+  description: "Khlyro is an AI-Powered Knowledge Intelligence Platform engineered for document-grounded reasoning, enterprise vector retrieval, and automated intelligence.",
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
+  },
+  openGraph: {
+    title: "Khlyro – Intelligence, Connected.",
+    description: "AI-Powered Knowledge Intelligence Platform",
+    siteName: "Khlyro",
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = {

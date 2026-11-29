@@ -21,8 +21,10 @@ class Settings(BaseSettings):
         "http://localhost:3000",
         "http://127.0.0.1:3000",
         "https://nexus-ai.vercel.app",
+        "https://khlyro.vercel.app",
         "https://*.vercel.app"
     ]
+    APP_NAME: str = "Khlyro"
 
     # Groq API Configuration
     GROQ_API_KEY: str = Field(default="", description="Groq API Key")

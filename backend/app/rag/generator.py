@@ -1,5 +1,5 @@
 """
-Nexus AI Grounded Answer Generator using Groq API.
+Khlyro Grounded Answer Generator using Groq API.
 Handles API key management, sliding-window conversation history,
 retrieval context grounding, timeouts, and fallback resilience.
 """
@@ -9,7 +9,7 @@ import time
 from typing import List, Dict, Any, Optional, Tuple
 from groq import Groq, GroqError, APIConnectionError, RateLimitError, APIStatusError
 from app.config import settings
-from app.prompts.system_prompt import NEXUS_SYSTEM_PROMPT, format_rag_prompt
+from app.prompts.system_prompt import KHLYRO_SYSTEM_PROMPT, format_rag_prompt
 from app.models.schemas import SourceCitation
 
 class GroundedGenerator:
@@ -50,13 +50,13 @@ class GroundedGenerator:
                 "Based on the AI Engineering Knowledge Base, the available documents "
                 "do not contain sufficient information to answer your question."
             )
-            return refusal_response, "nexus-deterministic-filter"
+            return refusal_response, "khlyro-deterministic-filter"
 
         # Construct grounded prompt payload
         grounded_user_content = format_rag_prompt(retrieved_chunks, query)
 
         # Assemble full conversational payload with sliding window
-        messages = [{"role": "system", "content": NEXUS_SYSTEM_PROMPT}]
+        messages = [{"role": "system", "content": KHLYRO_SYSTEM_PROMPT}]
 
         # Inject previous conversation turns (excluding system)
         if history_messages:
@@ -70,7 +70,7 @@ class GroundedGenerator:
         if not client:
             # Safe offline deterministic mock mode if user hasn't provided Groq key yet
             mock_answer = self._generate_grounded_mock_response(query, retrieved_chunks)
-            return mock_answer, "nexus-local-fallback (No Groq Key configured)"
+            return mock_answer, "khlyro-local-fallback (No Groq Key configured)"
 
         model_to_use = settings.GROQ_MODEL
         try:

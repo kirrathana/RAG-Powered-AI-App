@@ -1,7 +1,7 @@
 """
 CodeLens AI Code Reviewer API (AI-4 Feature).
 Integrates deep code review, security audits, vulnerability detection,
-algorithmic complexity analysis, and refactoring into Nexus AI.
+algorithmic complexity analysis, and refactoring into Khlyro.
 """
 
 import os
@@ -372,10 +372,10 @@ async def review_code(request: CodeReviewRequest):
                 used_model_name = fallback
             except Exception:
                 raw_markdown = generate_mock_review(code, lang, request.focus_area or "all")
-                used_model_name = "nexus-codelens-offline"
+                used_model_name = "khlyro-codelens-offline"
         except Exception:
             raw_markdown = generate_mock_review(code, lang, request.focus_area or "all")
-            used_model_name = "nexus-codelens-offline"
+            used_model_name = "khlyro-codelens-offline"
     else:
         raw_markdown = generate_mock_review(code, lang, request.focus_area or "all")
         used_model_name = f"{model_to_use} (Offline Grounded)"

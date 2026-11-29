@@ -1,5 +1,5 @@
 """
-Persistent ChromaDB Vector Store Integration for Nexus AI.
+Persistent ChromaDB Vector Store Integration for Khlyro.
 Indexes chunk embeddings with source metadata (document_name, page_number, chunk_id)
 and supports cosine similarity search, metadata filtering, and document deletion.
 """

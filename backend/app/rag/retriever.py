@@ -1,5 +1,5 @@
 """
-Nexus AI Semantic Retriever.
+Khlyro Semantic Retriever.
 Performs dense query embedding, approximate nearest neighbor retrieval,
 threshold filtering (threshold >= 0.35), and citation assembly.
 """

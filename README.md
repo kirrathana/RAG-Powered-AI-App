@@ -1,7 +1,7 @@
-# Nexus AI – Intelligent Knowledge Assistant
-> *"Your Knowledge. Connected. Understood."*
+# Khlyro – AI-Powered Knowledge Intelligence Platform
+> *"Intelligence, Connected."*
 
-Nexus AI is an enterprise-grade, document-grounded conversational AI web application engineered for high-precision technical information retrieval and synthesized reasoning. Rather than acting as a generic chatbot or thin LLM wrapper, Nexus AI retrieves verified facts from actual proprietary documents using Retrieval-Augmented Generation (RAG) before formulating answers through Groq-accelerated foundation models.
+Khlyro is an AI-Powered Knowledge Intelligence Platform engineered for high-precision technical information retrieval, document-grounded reasoning, and automated intelligence. Rather than acting as a generic chatbot or thin LLM wrapper, Khlyro retrieves verified facts from actual proprietary documents using Retrieval-Augmented Generation (RAG) before formulating answers through Groq-accelerated foundation models.
 
 ---
 
@@ -41,7 +41,7 @@ flowchart TD
         ReviewAPI["/api/code/review"]
     end
 
-    subgraph RAG ["Nexus RAG Subsystem"]
+    subgraph RAG ["Khlyro RAG Subsystem"]
         Loader["PyMuPDF Document Loader"]
         Chunker["Semantic Chunker (600/100 tokens)"]
         Embedder["SentenceTransformer: all-MiniLM-L6-v2"]
@@ -70,9 +70,9 @@ flowchart TD
 
 ## 3. RAG vs. Without RAG Benchmark
 
-A primary evaluation requirement is proving that Nexus AI retrieves and reasons over proprietary technical specifications rather than relying on generic model hallucinations.
+A primary evaluation requirement is proving that Khlyro retrieves and reasons over proprietary technical specifications rather than relying on generic model hallucinations.
 
-| Benchmark Criterion | Without RAG (Generic LLM) | Nexus AI (With Grounded RAG) |
+| Benchmark Criterion | Without RAG (Generic LLM) | Khlyro (With Grounded RAG) |
 |---|---|---|
 | **Chunk Overlap Specification** | Guesses 10-20% or 50 tokens | **100 tokens** (Cited from `03_retrieval_augmented_generation.pdf`, Page 2) |
 | **Embedding Architecture** | Guesses OpenAI Ada / text-embedding-3 | **all-MiniLM-L6-v2 (384-D)** (Cited from `05_text_embeddings_and_similarity_metrics.pdf`, Page 1) |
@@ -109,7 +109,7 @@ A primary evaluation requirement is proving that Nexus AI retrieves and reasons 
 ## 5. Project Directory Structure
 
 ```
-Nexus-AI/
+Khlyro/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py                  # FastAPI Application Entry & CORS
@@ -198,7 +198,7 @@ Nexus-AI/
 ### Step 1: Clone and Configure Environment
 ```bash
 git clone <repository-url>
-cd Nexus-AI
+cd Khlyro
 ```
 
 Create `backend/.env`:
@@ -252,7 +252,7 @@ Open your browser at `http://localhost:3000`.
 
 ## 7. Running Automated Tests
 
-Nexus AI includes a comprehensive test suite verifying all four internship milestones:
+Khlyro includes a comprehensive test suite verifying all four internship milestones:
 
 ```bash
 cd backend

@@ -1,5 +1,5 @@
 """
-Health and Diagnostic Endpoints for Nexus AI.
+Health and Diagnostic Endpoints for Khlyro.
 Reports backend status, LLM configuration, ChromaDB vector store statistics,
 and SQLite database availability without exposing private credentials.
 """
@@ -15,7 +15,7 @@ router = APIRouter(prefix="/api", tags=["System Health"])
 @router.get("/health", response_model=HealthResponse)
 async def get_system_health():
     """
-    Returns live health telemetry for Nexus AI backend subsystems:
+    Returns live health telemetry for Khlyro backend subsystems:
     - LLM status (Groq API key configured or fallback mode)
     - Vector database status and chunk counts
     - SQLite persistence status

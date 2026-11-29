@@ -1,0 +1,39 @@
+frontend/src/lib/api.ts:142: new blank line at EOF.
+frontend/src/lib/codelens/parser.ts:137: trailing whitespace.
+[32m+[m[32m  const isExplicitlyClean =[m[41m [m
+frontend/src/lib/codelens/parser.ts:138: trailing whitespace.
+[32m+[m[32m    rawMarkdown.includes("No genuine issues detected") ||[m[41m [m
+frontend/src/lib/codelens/presets.ts:38: trailing whitespace.
+[32m+[m[41m    [m
+frontend/src/lib/codelens/presets.ts:42: trailing whitespace.
+[32m+[m[41m    [m
+frontend/src/lib/codelens/presets.ts:45: trailing whitespace.
+[32m+[m[41m    [m
+frontend/src/lib/codelens/presets.ts:172: trailing whitespace.
+[32m+[m[32m    code: `SELECT[m[41m [m
+frontend/src/lib/codelens/presets.ts:173: trailing whitespace.
+[32m+[m[32m    id,[m[41m [m
+frontend/src/lib/codelens/presets.ts:174: trailing whitespace.
+[32m+[m[32m    username,[m[41m [m
+frontend/src/lib/codelens/presets.ts:175: trailing whitespace.
+[32m+[m[32m    email,[m[41m [m
+frontend/src/lib/codelens/presets.ts:176: trailing whitespace.
+[32m+[m[32m    created_at[m[41m [m
+frontend/src/lib/codelens/presets.ts:177: trailing whitespace.
+[32m+[m[32mFROM users[m[41m [m
+frontend/src/lib/codelens/presets.ts:178: trailing whitespace.
+[32m+[m[32mWHERE status = 'active'[m[41m [m
+frontend/src/lib/codelens/presets.ts:179: trailing whitespace.
+[32m+[m[32mORDER BY created_at DESC[m[41m [m
+frontend/src/lib/rag/conversationStore.ts:55: trailing whitespace.
+[32m+[m[32m          SELECT[m[41m [m
+frontend/src/lib/rag/conversationStore.ts:56: trailing whitespace.
+[32m+[m[32m            c.id,[m[41m [m
+frontend/src/lib/rag/conversationStore.ts:57: trailing whitespace.
+[32m+[m[32m            c.title,[m[41m [m
+frontend/src/lib/rag/conversationStore.ts:58: trailing whitespace.
+[32m+[m[32m            c.created_at,[m[41m [m
+frontend/src/lib/rag/conversationStore.ts:59: trailing whitespace.
+[32m+[m[32m            c.updated_at,[m[41m [m
+frontend/src/lib/rag/embeddings.ts:112: trailing whitespace.
+[32m+[m[41m  [m

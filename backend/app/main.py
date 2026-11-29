@@ -1,5 +1,5 @@
 """
-Nexus AI – Intelligent Knowledge Assistant.
+Khlyro – Intelligent Knowledge Assistant.
 Production FastAPI Application.
 Coordinates RAG pipeline, Groq LLM integration, ChromaDB vector store,
 and SQLite conversation management.
@@ -28,7 +28,7 @@ async def lifespan(app: FastAPI):
     Verifies storage directories, ChromaDB connectivity, and model preloading.
     """
     print("=" * 60)
-    print("Initializing Nexus AI – Intelligent Knowledge Assistant Backend")
+    print("Initializing Khlyro – Intelligent Knowledge Assistant Backend")
     print(f"Environment: {settings.ENVIRONMENT}")
     print(f"Default Model: {settings.GROQ_MODEL}")
     print(f"Embedding Engine: {settings.EMBEDDING_MODEL_NAME}")
@@ -41,12 +41,12 @@ async def lifespan(app: FastAPI):
 
     yield
 
-    print("Shutting down Nexus AI backend cleanly...")
+    print("Shutting down Khlyro backend cleanly...")
 
 app = FastAPI(
-    title="Nexus AI – Intelligent Knowledge Assistant",
+    title="Khlyro – AI-Powered Knowledge Intelligence Platform",
     description=(
-        "Production-grade document-grounded RAG application powered by Groq API, "
+        "AI-Powered Knowledge Intelligence Platform powered by Groq API, "
         "Sentence Transformers, ChromaDB, and PyMuPDF."
     ),
     version="1.0.0",
@@ -88,8 +88,8 @@ app.include_router(review_router)
 @app.get("/")
 async def root():
     return {
-        "app": "Nexus AI – Intelligent Knowledge Assistant",
-        "tagline": "Your Knowledge. Connected. Understood.",
+        "app": "Khlyro – AI-Powered Knowledge Intelligence Platform",
+        "tagline": "Intelligence, Connected.",
         "status": "online",
         "version": "1.0.0",
         "docs": "/docs",

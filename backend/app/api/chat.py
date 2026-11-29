@@ -1,5 +1,5 @@
 """
-Chat Inference API for Nexus AI.
+Chat Inference API for Khlyro.
 Executes RAG retrieval, context formatting, sliding-window conversation history,
 and grounded generation. Stores messages and citations in SQLite.
 """

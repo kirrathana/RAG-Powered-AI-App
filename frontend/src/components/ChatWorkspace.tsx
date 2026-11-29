@@ -110,13 +110,13 @@ export default function ChatWorkspace({
             {/* Hero Heading and Tagline */}
             <div className="space-y-2">
               <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight text-slate-900">
-                Hello, <span className="bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-800 bg-clip-text text-transparent">Alex</span>
+                Welcome to <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">Khlyro</span>
               </h1>
-              <h2 className="text-xl md:text-3xl font-bold text-slate-800">
-                What can we create today?
+              <h2 className="text-xl md:text-2xl font-bold text-slate-800">
+                Intelligence, Connected.
               </h2>
               <p className="text-xs md:text-sm text-slate-500 max-w-lg mx-auto font-normal leading-relaxed pt-1">
-                Ask, explore ideas, generate content, analyze data, or build your next digital product with the power of AI.
+                AI-Powered Knowledge Intelligence Platform engineered for document-grounded reasoning, enterprise vector retrieval, and automated intelligence.
               </p>
             </div>
 

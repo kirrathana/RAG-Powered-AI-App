@@ -1,5 +1,5 @@
 """
-Conversation Management API for Nexus AI.
+Conversation Management API for Khlyro.
 Supports creating, listing, viewing, and deleting multi-turn conversational sessions.
 """
 
