@@ -354,7 +354,7 @@ export default function ChatWorkspace({
                     <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 text-xs text-slate-400">
                       <span className="font-bold text-purple-700 flex items-center gap-1.5">
                         <Sparkles className="w-4 h-4 text-purple-600" />
-                        Nexus Grounded Response
+                        Khlyro Grounded Response
                       </span>
                       <button
                         onClick={() => copyToClipboard(msg.content, idx)}

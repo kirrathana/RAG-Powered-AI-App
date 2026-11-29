@@ -44,7 +44,7 @@ export default function PromptLab() {
 
   // Exercise 3 State
   const [jsonText, setJsonText] = useState(
-    'Incident KB-SEC-901: Lead Engineer Sarah Connor from Nexus Core Systems upgraded the production cluster to ChromaDB 0.5.23 and FastAPI on Kubernetes. Document chunk overlap was reconfigured to 100 tokens with a 0.35 cosine threshold, achieving 99.4% retrieval accuracy. Action: Immediate deployment recommended.'
+    'Incident KB-SEC-901: Lead Engineer Sarah Connor from Khlyro Core Systems upgraded the production cluster to ChromaDB 0.5.23 and FastAPI on Kubernetes. Document chunk overlap was reconfigured to 100 tokens with a 0.35 cosine threshold, achieving 99.4% retrieval accuracy. Action: Immediate deployment recommended.'
   );
   const [jsonResult, setJsonResult] = useState<JsonExtractionResponse | null>(null);
   const [jsonLoading, setJsonLoading] = useState(false);

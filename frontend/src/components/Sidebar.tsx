@@ -73,12 +73,12 @@ export default function Sidebar({
           <div className="flex items-center gap-3">
             {/* Logo Gradient Ribbon */}
             <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center shadow-md shadow-purple-500/20 text-white font-black text-lg">
-              <span>Z</span>
+              <span>K</span>
             </div>
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-extrabold text-base tracking-tight text-slate-900">
-                  Nexus AI
+                  Khlyro
                 </span>
               </div>
               <p className="text-[10px] text-slate-400 font-medium">Build. Improve. Scale.</p>
@@ -258,7 +258,7 @@ export default function Sidebar({
               </div>
               <div>
                 <p className="text-xs font-bold text-slate-800 leading-tight">Alex Carter</p>
-                <p className="text-[10px] text-slate-400">alex@zynovate.com</p>
+                <p className="text-[10px] text-slate-400">alex@khlyro.com</p>
               </div>
             </div>
             <ChevronRight className="w-4 h-4 text-slate-400" />

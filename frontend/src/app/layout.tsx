@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nexus AI – Intelligent Knowledge Assistant",
+  title: "Khlyro – Intelligent Knowledge Assistant",
   description: "Enterprise document-grounded RAG knowledge assistant powered by Groq, Sentence Transformers, and Vector Search.",
 };
 

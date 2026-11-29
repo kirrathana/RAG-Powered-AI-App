@@ -30,13 +30,13 @@ export default function SettingsView({ health }: SettingsViewProps) {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#5b4df6]/10 border border-[#5b4df6]/20 text-[#5b4df6] text-xs font-semibold mb-2">
             <Sparkles className="w-3.5 h-3.5 text-[#5b4df6]" />
-            <span>System Architecture &bull; Nexus AI Core</span>
+            <span>System Architecture &bull; Khlyro Core</span>
           </div>
           <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
             System Architecture & Configuration
           </h2>
           <p className="text-sm text-slate-500 font-normal mt-1">
-            Nexus AI configuration parameters, RAG vs. Non-RAG performance comparisons, and runtime diagnostics.
+            Khlyro configuration parameters, RAG vs. Non-RAG performance comparisons, and runtime diagnostics.
           </p>
         </div>
 
@@ -168,7 +168,7 @@ export default function SettingsView({ health }: SettingsViewProps) {
                 <tr>
                   <th className="py-3 px-4">Evaluation Criterion</th>
                   <th className="py-3 px-4 text-rose-600">Without RAG (Raw Generic LLM)</th>
-                  <th className="py-3 px-4 text-emerald-600 font-bold">Nexus AI (With RAG Grounding)</th>
+                  <th className="py-3 px-4 text-emerald-600 font-bold">Khlyro (With RAG Grounding)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-700">

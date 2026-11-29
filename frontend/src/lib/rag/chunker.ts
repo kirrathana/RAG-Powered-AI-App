@@ -1,5 +1,5 @@
 /**
- * Document Chunker for Nexus AI RAG Pipeline.
+ * Document Chunker for Khlyro RAG Pipeline.
  * Target chunk size: 600 tokens (~2400 characters)
  * Chunk overlap: 100 tokens (~400 characters)
  */

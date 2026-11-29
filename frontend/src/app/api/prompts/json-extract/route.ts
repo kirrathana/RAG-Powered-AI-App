@@ -75,7 +75,7 @@ function fallbackJsonExtraction(text: string): any {
   if (tokens) metrics.tokens = parseInt(tokens[1], 10);
 
   return {
-    person_or_organization: text.toLowerCase().includes('nexus') ? 'Nexus AI Core Systems' : null,
+    person_or_organization: (text.toLowerCase().includes('khlyro') || text.toLowerCase().includes('nexus')) ? 'Khlyro Core Systems' : null,
     role_or_title: 'Enterprise Knowledge Assistant',
     technologies_mentioned: foundTech.length > 0 ? foundTech : ['ChromaDB', 'FastAPI', 'Groq'],
     metrics_or_numbers: Object.keys(metrics).length > 0 ? metrics : { chunk_overlap: 100, similarity_threshold: 0.25 },

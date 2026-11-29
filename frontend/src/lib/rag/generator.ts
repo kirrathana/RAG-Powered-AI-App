@@ -1,6 +1,6 @@
 import Groq from 'groq-sdk';
 import { RetrievedChunk, SourceCitation } from './types';
-import { NEXUS_SYSTEM_PROMPT, formatRagPrompt } from './prompts';
+import { KHLYRO_SYSTEM_PROMPT, formatRagPrompt } from './prompts';
 
 let groqClient: Groq | null = null;
 
@@ -36,7 +36,7 @@ export async function generateGroundedAnswer(
       'Based on the AI Engineering Knowledge Base, the available documents do not contain sufficient information to answer your question.';
     return {
       answer: refusal,
-      modelUsed: 'nexus-deterministic-filter',
+      modelUsed: 'khlyro-deterministic-filter',
       citations: [],
     };
   }
@@ -47,7 +47,7 @@ export async function generateGroundedAnswer(
 
   const groundedPrompt = formatRagPrompt(retrievedChunks, query);
 
-  const messages: any[] = [{ role: 'system', content: NEXUS_SYSTEM_PROMPT }];
+  const messages: any[] = [{ role: 'system', content: KHLYRO_SYSTEM_PROMPT }];
 
   for (const hist of historyMessages) {
     if (hist.role === 'user' || hist.role === 'assistant') {
@@ -62,7 +62,7 @@ export async function generateGroundedAnswer(
     const fallbackAnswer = generateFallbackAnswer(query, retrievedChunks);
     return {
       answer: fallbackAnswer,
-      modelUsed: 'nexus-serverless-grounded-engine',
+      modelUsed: 'khlyro-serverless-grounded-engine',
       citations,
     };
   }
@@ -102,7 +102,7 @@ export async function generateGroundedAnswer(
       const offlineAnswer = generateFallbackAnswer(query, retrievedChunks);
       return {
         answer: offlineAnswer,
-        modelUsed: 'nexus-serverless-grounded-engine (offline fallback)',
+        modelUsed: 'khlyro-serverless-grounded-engine (offline fallback)',
         citations,
       };
     }
