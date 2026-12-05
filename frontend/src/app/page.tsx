@@ -37,6 +37,33 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isHealthLoading, setIsHealthLoading] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+
+  // Initialize theme from localStorage
+  useEffect(() => {
+    try {
+      const savedTheme = localStorage.getItem('khlyro-theme');
+      if (savedTheme === 'dark') {
+        setTheme('dark');
+        document.documentElement.classList.add('dark');
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    setTheme(prev => {
+      const next = prev === 'light' ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', next === 'dark');
+      try {
+        localStorage.setItem('khlyro-theme', next);
+      } catch {
+        // Ignore storage access errors
+      }
+      return next;
+    });
+  };
 
   // Initial Data Load
   useEffect(() => {
@@ -152,16 +179,16 @@ export default function Home() {
   return (
     <div className="h-screen w-screen overflow-hidden zynovate-bg-mesh flex flex-col p-0 m-0">
       {/* Top Floating Category Pills - matching the reference image top banner */}
-      <div className="hidden lg:flex items-center justify-center gap-3 py-1.5 px-4 z-10 flex-shrink-0 bg-white/30 backdrop-blur-md border-b border-white/40">
+      <div className="hidden lg:flex items-center justify-center gap-3 py-1.5 px-4 z-10 flex-shrink-0 bg-white/30 dark:bg-slate-900/50 backdrop-blur-md border-b border-white/40 dark:border-slate-800/80 transition-colors">
         <button
           onClick={() => setActiveTab('chat')}
           className={`px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition-all ${
             activeTab === 'chat'
-              ? 'bg-white shadow-md text-purple-700 border border-purple-200'
-              : 'bg-white/70 hover:bg-white text-slate-600 border border-white/60 backdrop-blur-md'
+              ? 'bg-white dark:bg-slate-800 shadow-md text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/40'
+              : 'bg-white/70 dark:bg-slate-900/70 hover:bg-white dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-white/60 dark:border-slate-700/60 backdrop-blur-md'
           }`}
         >
-          <span className="w-5 h-5 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center text-[11px]">💬</span>
+          <span className="w-5 h-5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-[11px]">💬</span>
           <span>Smart Conversations</span>
         </button>
 
@@ -169,11 +196,11 @@ export default function Home() {
           onClick={() => setActiveTab('prompts')}
           className={`px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition-all ${
             activeTab === 'prompts'
-              ? 'bg-white shadow-md text-purple-700 border border-purple-200'
-              : 'bg-white/70 hover:bg-white text-slate-600 border border-white/60 backdrop-blur-md'
+              ? 'bg-white dark:bg-slate-800 shadow-md text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/40'
+              : 'bg-white/70 dark:bg-slate-900/70 hover:bg-white dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-white/60 dark:border-slate-700/60 backdrop-blur-md'
           }`}
         >
-          <span className="w-5 h-5 rounded-full bg-purple-500/10 text-purple-600 flex items-center justify-center text-[11px]">✏️</span>
+          <span className="w-5 h-5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-[11px]">✏️</span>
           <span>Creative Content</span>
         </button>
 
@@ -181,11 +208,11 @@ export default function Home() {
           onClick={() => setActiveTab('knowledge')}
           className={`px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition-all ${
             activeTab === 'knowledge'
-              ? 'bg-white shadow-md text-purple-700 border border-purple-200'
-              : 'bg-white/70 hover:bg-white text-slate-600 border border-white/60 backdrop-blur-md'
+              ? 'bg-white dark:bg-slate-800 shadow-md text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/40'
+              : 'bg-white/70 dark:bg-slate-900/70 hover:bg-white dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-white/60 dark:border-slate-700/60 backdrop-blur-md'
           }`}
         >
-          <span className="w-5 h-5 rounded-full bg-indigo-500/10 text-indigo-600 flex items-center justify-center text-[11px]">📊</span>
+          <span className="w-5 h-5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-[11px]">📊</span>
           <span>Data Insights</span>
         </button>
 
@@ -193,11 +220,11 @@ export default function Home() {
           onClick={() => setActiveTab('reviewer')}
           className={`px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 transition-all ${
             activeTab === 'reviewer'
-              ? 'bg-white shadow-md text-purple-700 border border-purple-200'
-              : 'bg-white/70 hover:bg-white text-slate-600 border border-white/60 backdrop-blur-md'
+              ? 'bg-white dark:bg-slate-800 shadow-md text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/40'
+              : 'bg-white/70 dark:bg-slate-900/70 hover:bg-white dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-white/60 dark:border-slate-700/60 backdrop-blur-md'
           }`}
         >
-          <span className="w-5 h-5 rounded-full bg-fuchsia-500/10 text-fuchsia-600 flex items-center justify-center text-[11px]">⚙️</span>
+          <span className="w-5 h-5 rounded-full bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400 flex items-center justify-center text-[11px]">⚙️</span>
           <span>Build & Automate</span>
         </button>
       </div>
@@ -222,7 +249,7 @@ export default function Home() {
         />
 
         {/* Main Content Area */}
-        <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden relative bg-white/85">
+        <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden relative bg-white/85 dark:bg-slate-950/85 transition-colors">
           {/* Top Header Bar */}
           <TopBar
             health={health}
@@ -232,6 +259,8 @@ export default function Home() {
             setActiveTab={setActiveTab}
             mobileMenuOpen={mobileMenuOpen}
             setMobileMenuOpen={setMobileMenuOpen}
+            theme={theme}
+            onToggleTheme={toggleTheme}
           />
 
           {/* Dynamic View Workspace */}

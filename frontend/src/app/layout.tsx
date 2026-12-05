@@ -29,8 +29,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="antialiased zynovate-bg-mesh min-h-screen text-slate-800 selection:bg-purple-500/20 selection:text-purple-900 font-sans">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('khlyro-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="antialiased zynovate-bg-mesh min-h-screen text-slate-800 dark:text-slate-100 selection:bg-purple-500/20 selection:text-purple-900 dark:selection:text-purple-200 font-sans">
         {children}
       </body>
     </html>

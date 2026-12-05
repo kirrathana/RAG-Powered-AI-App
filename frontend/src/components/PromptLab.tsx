@@ -86,30 +86,30 @@ export default function PromptLab() {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 md:p-8 space-y-8 bg-slate-50/60">
+    <div className="flex-1 overflow-y-auto p-4 md:p-8 space-y-8 bg-slate-50/60 dark:bg-slate-950/60 transition-colors">
       <div className="w-full max-w-none space-y-6">
         {/* Header */}
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 text-xs font-semibold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>AI-2 Prompt Engineering Milestone</span>
           </div>
-          <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Prompt Engineering Benchmark Lab
           </h2>
-          <p className="text-xs md:text-sm text-slate-500 font-normal mt-1">
+          <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 font-normal mt-1">
             Empirical comparative analysis demonstrating Zero-Shot vs Few-Shot learning, Chain-of-Thought (CoT) multi-step reasoning, and Structured JSON Extraction with schema validation.
           </p>
         </div>
 
         {/* Tab Selector */}
-        <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
           <button
             onClick={() => setActiveExercise('sentiment')}
             className={`flex-1 min-w-[140px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all ${
               activeExercise === 'sentiment'
                 ? 'bg-[#5b4df6] text-white shadow-md shadow-indigo-500/25'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
             }`}
           >
             <Zap className="w-4 h-4" />
@@ -121,7 +121,7 @@ export default function PromptLab() {
             className={`flex-1 min-w-[140px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all ${
               activeExercise === 'math'
                 ? 'bg-[#5b4df6] text-white shadow-md shadow-indigo-500/25'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
             }`}
           >
             <Calculator className="w-4 h-4" />
@@ -133,7 +133,7 @@ export default function PromptLab() {
             className={`flex-1 min-w-[140px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all ${
               activeExercise === 'json'
                 ? 'bg-[#5b4df6] text-white shadow-md shadow-indigo-500/25'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
             }`}
           >
             <Code2 className="w-4 h-4" />
@@ -144,9 +144,9 @@ export default function PromptLab() {
         {/* Exercise 1: Sentiment */}
         {activeExercise === 'sentiment' && (
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-purple-700">
+                <span className="text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
                   Exercise 1: Sarcastic & Nuanced Sentiment Classification
                 </span>
                 <span className="text-[11px] text-slate-400 font-medium">
@@ -155,14 +155,14 @@ export default function PromptLab() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Input Sentence (Includes sarcastic praise masking system crash):
                 </label>
                 <textarea
                   rows={2}
                   value={sentimentText}
                   onChange={(e) => setSentimentText(e.target.value)}
-                  className="w-full rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:bg-white"
+                  className="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:bg-white dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -180,44 +180,44 @@ export default function PromptLab() {
               <div className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {/* Zero-Shot Card */}
-                  <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+                  <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-500 uppercase">Zero-Shot Conditioning</span>
+                      <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Zero-Shot Conditioning</span>
                       <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                         sentimentResult.zero_shot.label === 'NEGATIVE'
-                          ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                          : 'bg-amber-50 text-amber-700 border border-amber-200'
+                          ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
+                          : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
                       }`}>
                         {sentimentResult.zero_shot.label}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-slate-600 dark:text-slate-300">
                       <strong>Confidence Score:</strong> {(sentimentResult.zero_shot.confidence_score! * 100).toFixed(1)}%
                     </p>
-                    <p className="text-xs text-slate-500 italic bg-slate-50 p-3 rounded-xl border border-slate-100">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 italic bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-100 dark:border-slate-700">
                       &ldquo;{sentimentResult.zero_shot.reasoning}&rdquo;
                     </p>
                   </div>
 
                   {/* Few-Shot Card */}
-                  <div className="bg-purple-50/50 p-6 rounded-2xl border border-purple-200 shadow-sm space-y-3">
+                  <div className="bg-purple-50/50 dark:bg-purple-950/30 p-6 rounded-2xl border border-purple-200 dark:border-purple-800/70 shadow-sm space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-purple-800 uppercase">Few-Shot Exemplar Guided</span>
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                      <span className="text-xs font-bold text-purple-800 dark:text-purple-300 uppercase">Few-Shot Exemplar Guided</span>
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                         {sentimentResult.few_shot.label} (VERIFIED)
                       </span>
                     </div>
-                    <p className="text-xs text-slate-700">
+                    <p className="text-xs text-slate-700 dark:text-slate-200">
                       <strong>Confidence Score:</strong> {(sentimentResult.few_shot.confidence_score! * 100).toFixed(1)}%
                     </p>
-                    <p className="text-xs text-slate-700 italic bg-white p-3 rounded-xl border border-purple-100">
+                    <p className="text-xs text-slate-700 dark:text-slate-300 italic bg-white dark:bg-slate-900 p-3 rounded-xl border border-purple-100 dark:border-purple-900/60">
                       &ldquo;{sentimentResult.few_shot.reasoning}&rdquo;
                     </p>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white border border-slate-200 text-xs text-slate-700 shadow-sm">
-                  <p className="font-bold text-purple-700 mb-1">Empirical Analysis:</p>
+                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 shadow-sm">
+                  <p className="font-bold text-purple-700 dark:text-purple-400 mb-1">Empirical Analysis:</p>
                   <p>{sentimentResult.analysis}</p>
                 </div>
               </div>
@@ -228,9 +228,9 @@ export default function PromptLab() {
         {/* Exercise 2: Chain of Thought */}
         {activeExercise === 'math' && (
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-purple-700">
+                <span className="text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
                   Exercise 2: Multi-Step Capacity & Operating Cost Word Problem
                 </span>
                 <span className="text-[11px] text-slate-400 font-medium">
@@ -239,14 +239,14 @@ export default function PromptLab() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Complex Arithmetic Word Problem:
                 </label>
                 <textarea
                   rows={3}
                   value={mathProblem}
                   onChange={(e) => setMathProblem(e.target.value)}
-                  className="w-full rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:bg-white"
+                  className="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:bg-white dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -264,9 +264,9 @@ export default function PromptLab() {
               <div className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {/* Direct Guess Card */}
-                  <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
-                    <span className="text-xs font-bold text-slate-500 uppercase">Direct Prompting Answer</span>
-                    <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 text-slate-700 text-sm font-mono">
+                  <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Direct Prompting Answer</span>
+                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-mono">
                       {mathResult.direct_answer}
                     </div>
                     <p className="text-xs text-slate-400">
@@ -275,12 +275,12 @@ export default function PromptLab() {
                   </div>
 
                   {/* CoT Verified Card */}
-                  <div className="bg-purple-50/50 p-6 rounded-2xl border border-purple-200 shadow-sm space-y-3">
-                    <span className="text-xs font-bold text-purple-800 uppercase">Chain-of-Thought Final Verified Value</span>
-                    <div className="p-4 rounded-xl bg-white border border-purple-200 text-purple-800 text-base font-bold font-mono">
+                  <div className="bg-purple-50/50 dark:bg-purple-950/30 p-6 rounded-2xl border border-purple-200 dark:border-purple-800/70 shadow-sm space-y-3">
+                    <span className="text-xs font-bold text-purple-800 dark:text-purple-300 uppercase">Chain-of-Thought Final Verified Value</span>
+                    <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 text-purple-800 dark:text-purple-300 text-base font-bold font-mono">
                       {mathResult.final_verified_answer}
                     </div>
-                    <p className="text-xs text-emerald-700 flex items-center gap-1 font-semibold">
+                    <p className="text-xs text-emerald-700 dark:text-emerald-400 flex items-center gap-1 font-semibold">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Decomposed into verified intermediate sub-goals.</span>
                     </p>
@@ -288,18 +288,18 @@ export default function PromptLab() {
                 </div>
 
                 {/* Step by Step Breakdown */}
-                <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
-                  <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                  <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                     Intermediate Decomposition Steps:
                   </span>
                   <div className="space-y-2">
                     {mathResult.chain_of_thought_steps.map((step, idx) => (
-                      <div key={idx} className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700 font-mono">
+                      <div key={idx} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 font-mono">
                         {step}
                       </div>
                     ))}
                   </div>
-                  <p className="text-xs text-slate-500 mt-2">{mathResult.comparison}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">{mathResult.comparison}</p>
                 </div>
               </div>
             )}
@@ -309,9 +309,9 @@ export default function PromptLab() {
         {/* Exercise 3: Structured JSON */}
         {activeExercise === 'json' && (
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-purple-700">
+                <span className="text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
                   Exercise 3: Structured JSON Extraction with Schema Validation
                 </span>
                 <span className="text-[11px] text-slate-400 font-medium">
@@ -320,14 +320,14 @@ export default function PromptLab() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                   Unstructured Technical Incident Text:
                 </label>
                 <textarea
                   rows={3}
                   value={jsonText}
                   onChange={(e) => setJsonText(e.target.value)}
-                  className="w-full rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:bg-white"
+                  className="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:bg-white dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -343,24 +343,24 @@ export default function PromptLab() {
 
             {jsonResult && (
               <div className="space-y-4">
-                <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 shadow-sm">
-                  <div className="flex items-center gap-2 text-xs text-emerald-800 font-bold">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+                  <div className="flex items-center gap-2 text-xs text-emerald-800 dark:text-emerald-300 font-bold">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <span>{jsonResult.validation_status}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] text-slate-500">Missing fields audited:</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-white text-slate-700 border border-emerald-200 font-mono font-medium">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">Missing fields audited:</span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-emerald-200 dark:border-emerald-800 font-mono font-medium">
                       {jsonResult.missing_fields.length === 0 ? 'None (Full Schema Match)' : jsonResult.missing_fields.join(', ')}
                     </span>
                   </div>
                 </div>
 
-                <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
-                  <span className="text-xs font-bold text-slate-500 uppercase mb-3 block">
+                <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-3 block">
                     Structured Output (Valid JSON):
                   </span>
-                  <pre className="p-4 rounded-xl bg-slate-900 text-xs text-purple-300 font-mono overflow-x-auto shadow-inner">
+                  <pre className="p-4 rounded-xl bg-slate-900 dark:bg-slate-950 text-xs text-purple-300 font-mono overflow-x-auto shadow-inner border border-slate-800">
                     {JSON.stringify(jsonResult.structured_data, null, 2)}
                   </pre>
                 </div>

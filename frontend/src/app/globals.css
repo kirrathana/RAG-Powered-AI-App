@@ -7,6 +7,11 @@
   --foreground: #0f172a;
 }
 
+.dark {
+  --background: #08090f;
+  --foreground: #f1f5f9;
+}
+
 html,
 body {
   height: 100%;
@@ -18,6 +23,7 @@ body {
   background: var(--background);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-attachment: fixed;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Luminous Dreamy Lavender & Periwinkle Aurora Mesh Gradient matching reference image */
@@ -29,6 +35,16 @@ body {
     radial-gradient(at 50% 50%, rgba(221, 214, 254, 0.35) 0px, transparent 55%),
     radial-gradient(at 90% 90%, rgba(233, 213, 255, 0.4) 0px, transparent 50%),
     radial-gradient(at 10% 90%, rgba(199, 210, 254, 0.4) 0px, transparent 45%);
+}
+
+.dark .zynovate-bg-mesh {
+  background-color: #08090f;
+  background-image:
+    radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.18) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(56, 189, 248, 0.12) 0px, transparent 45%),
+    radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.14) 0px, transparent 55%),
+    radial-gradient(at 90% 90%, rgba(192, 132, 252, 0.14) 0px, transparent 50%),
+    radial-gradient(at 10% 90%, rgba(79, 70, 229, 0.16) 0px, transparent 45%);
 }
 
 /* Frosted White Glass Window Container */
@@ -77,6 +93,43 @@ body {
   background: #f5f3ff;
   border-color: #c4b5fd;
   color: #6d28d9;
+}
+
+.dark .glass-window {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(51, 65, 85, 0.8);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(51, 65, 85, 0.6);
+}
+
+.dark .glass-card {
+  background: #0f172a;
+  border-color: #1e293b;
+  box-shadow: 0 4px 18px -2px rgba(0, 0, 0, 0.35);
+}
+
+.dark .glass-card:hover {
+  border-color: rgba(168, 85, 247, 0.45);
+}
+
+.dark .glass-card-glow {
+  background: #0f172a;
+  border-color: rgba(168, 85, 247, 0.35);
+}
+
+.dark .glass-pill {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.dark .glass-pill:hover {
+  background: #334155;
+  border-color: #475569;
+}
+
+.dark .glass-pill-active {
+  background: rgba(109, 40, 217, 0.25);
+  border-color: rgba(167, 139, 250, 0.5);
+  color: #ddd6fe;
 }
 
 /* 3D Orb Glow Visual */
